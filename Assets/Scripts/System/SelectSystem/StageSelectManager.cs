@@ -462,7 +462,22 @@ public class StageSelectManager : MonoBehaviour
     [ContextMenu("★ Build Profileからステージデータを自動生成する")]
     private void GenerateDataFromBuildProfile()
     {
-        booksData.Clear();
+        // Keep per-stage settings and book artwork when rebuilding the list.
+        UnityEditor.Undo.RecordObject(this, "Generate stage data from Build Profile");
+        var previousStages = new Dictionary<string, StageData>();
+        var previousBooks = new Dictionary<string, BookData>();
+        foreach (var previousBook in booksData)
+        {
+            if (previousBook == null || previousBook.stages == null) continue;
+            foreach (var previousStage in previousBook.stages)
+            {
+                if (previousStage == null || string.IsNullOrEmpty(previousStage.sceneToLoad)) continue;
+                previousStages[previousStage.sceneToLoad] = previousStage;
+                previousBooks[previousStage.sceneToLoad] = previousBook;
+            }
+        }
+
+        booksData = new List<BookData>();
         Dictionary<int, List<string>> chapterStages = new Dictionary<int, List<string>>();
         string tutorialSceneName = null;
 
@@ -489,9 +504,11 @@ public class StageSelectManager : MonoBehaviour
         int bookIdCounter = 0;
         if (!string.IsNullOrEmpty(tutorialSceneName))
         {
-            BookData tutBook = new BookData { bookId = bookIdCounter++, bookTitle = "チュートリアル" };
-            // ★ チュートリアルはデフォルトで星非表示 (showStarRating = false) に設定します
-            tutBook.stages.Add(new StageData { stageId = tutorialSceneName, stageName = "チュートリアル", sceneToLoad = tutorialSceneName, isUnlocked = true, parMoves = 3, twoStarMoves = 5, starCount = 0, showStarRating = false });
+            previousBooks.TryGetValue(tutorialSceneName, out var oldTutorialBook);
+            var tutBook = new BookData { bookId = bookIdCounter++, bookTitle = oldTutorialBook != null ? oldTutorialBook.bookTitle : "チュートリアル", bookCover = oldTutorialBook != null ? oldTutorialBook.bookCover : null };
+            if (!previousStages.TryGetValue(tutorialSceneName, out var tutorialStage))
+                tutorialStage = new StageData { stageId = tutorialSceneName, stageName = "Tutorial", sceneToLoad = tutorialSceneName, isUnlocked = true, parMoves = 3, twoStarMoves = 5, starCount = 0, showStarRating = false };
+            tutBook.stages.Add(tutorialStage);
             booksData.Add(tutBook);
         }
 
@@ -500,18 +517,26 @@ public class StageSelectManager : MonoBehaviour
 
         foreach (int chapter in sortedChapters)
         {
-            BookData book = new BookData { bookId = bookIdCounter++, bookTitle = $"{chapter} の章" };
             chapterStages[chapter].Sort((a, b) => { return int.Parse(a.Split('-')[1]).CompareTo(int.Parse(b.Split('-')[1])); });
+            previousBooks.TryGetValue(chapterStages[chapter][0], out var previousBook);
+            var book = new BookData { bookId = bookIdCounter++, bookTitle = previousBook != null ? previousBook.bookTitle : $"{chapter} の章", bookCover = previousBook != null ? previousBook.bookCover : null };
 
             foreach (string stageName in chapterStages[chapter])
             {
-                // ★ 通常ステージは星表示あり (showStarRating = true)
-                book.stages.Add(new StageData { stageId = stageName, stageName = stageName, sceneToLoad = stageName, isUnlocked = true, parMoves = 3, twoStarMoves = 5, starCount = 0, showStarRating = true });
+                if (!previousStages.TryGetValue(stageName, out var stage))
+                    stage = new StageData { stageId = stageName, stageName = stageName, sceneToLoad = stageName, isUnlocked = true, parMoves = 3, twoStarMoves = 5, starCount = 0, showStarRating = true };
+
+                // A missing image leaves any manually assigned image unchanged.
+                string imagePath = $"Assets/Graphic/StageVisual/{chapter}/{stageName}.png";
+                var sprite = UnityEditor.AssetDatabase.LoadAssetAtPath<Sprite>(imagePath);
+                if (sprite != null) stage.stageImage = sprite;
+                book.stages.Add(stage);
             }
             booksData.Add(book);
         }
 
         UnityEditor.EditorUtility.SetDirty(this);
+        if (gameObject.scene.IsValid()) UnityEditor.SceneManagement.EditorSceneManager.MarkSceneDirty(gameObject.scene);
         Debug.Log($"【成功】Build Profileから {booksData.Count} 冊分のデータを抽出・自動生成しました！");
     }
 #endif

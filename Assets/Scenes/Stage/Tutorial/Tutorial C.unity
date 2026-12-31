@@ -10728,7 +10728,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u3061\u51FA\u3057\u306E\u65B9\u5411"
+  m_Text: "\u6253\u3061\u51FA\u3057"
 --- !u!222 &1352581333
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -16694,6 +16694,7 @@ MonoBehaviour:
   - {fileID: 5670231100176327310}
   ClearUI: {fileID: 1106224583}
   clearDelay: 0.5
+  fadeInDuration: 0.5
   starRatingView: {fileID: 50844501}
   conditionTextsTMP:
   - {fileID: 0}

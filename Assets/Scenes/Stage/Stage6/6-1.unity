@@ -7300,7 +7300,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a0ce02c8cc392940b4105f4bcac09b2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  sceneName: 5-2
+  sceneName: 6-2
   cooldownTime: 1
 --- !u!114 &224063269
 MonoBehaviour:
@@ -56124,7 +56124,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 5 - 1
+  m_Text: 6 - 1
 --- !u!222 &1803023369
 CanvasRenderer:
   m_ObjectHideFlags: 0

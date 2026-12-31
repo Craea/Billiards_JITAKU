@@ -33,6 +33,11 @@ public class OptionManager : MonoBehaviour
     [SerializeField] private string titleSceneName = "TitleScene";
 
     private bool isPaused = false;
+    private float timeScaleBeforePause = 1f;
+
+    private static bool IsResultActive =>
+        (GameClear.Instance != null && GameClear.Instance.IsClearPendingOrTriggered)
+        || (GameManager.Instance != null && GameManager.Instance.IsGameOver);
 
     /// <summary>オプション画面を開いているか。他のスクリプトから操作を止める判定に使えます。</summary>
     public bool IsPaused => isPaused;
@@ -63,6 +68,13 @@ public class OptionManager : MonoBehaviour
     {
         // ESCキーで開閉する。
         // Time.timeScale = 0 でも入力の取得は影響を受けないため、閉じる操作も問題なく効く。
+        if (IsResultActive)
+        {
+            if (isPaused) ResumeGame();
+            if (openButton != null) openButton.gameObject.SetActive(false);
+            return;
+        }
+
         Keyboard keyboard = Keyboard.current;
         if (keyboard == null) return;
 
@@ -82,6 +94,8 @@ public class OptionManager : MonoBehaviour
     // 右上のオプションボタンを押した時
     public void OpenOption()
     {
+        if (isPaused || IsResultActive) return;
+        timeScaleBeforePause = Time.timeScale;
         isPaused = true;
         if (optionPanel != null) optionPanel.SetActive(true);
 
@@ -100,14 +114,15 @@ public class OptionManager : MonoBehaviour
     // 「ゲームに戻る」または✖ボタンを押した時
     public void ResumeGame()
     {
+        if (!isPaused) return;
         isPaused = false;
         if (optionPanel != null) optionPanel.SetActive(false);
 
         // ボタンの表示を切り替え（閉じるボタンを隠し、開くボタンを表示）
-        if (openButton != null) openButton.gameObject.SetActive(true);
+        if (openButton != null) openButton.gameObject.SetActive(!IsResultActive);
         if (closeButton != null) closeButton.gameObject.SetActive(false);
 
-        Time.timeScale = 1f; // ゲームの時間を再開
+        Time.timeScale = timeScaleBeforePause; // 開く前の状態に戻す
 
         if (SoundManager.Instance != null)
         {

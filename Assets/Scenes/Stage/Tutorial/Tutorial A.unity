@@ -3213,7 +3213,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &401495346
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4309,7 +4309,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &575384345
 RectTransform:
   m_ObjectHideFlags: 0
@@ -10393,7 +10393,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u3061\u51FA\u3057\u306E\u65B9\u5411"
+  m_Text: "\u65B9\u5411\u5909\u66F4"
 --- !u!222 &1627298750
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13415,7 +13415,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u3061\u51FA\u3057\u306E\u65B9\u5411"
+  m_Text: "\u5A01\u529B\u5909\u66F4"
 --- !u!222 &1930699048
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -13899,7 +13899,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u3061\u51FA\u3057\u306E\u65B9\u5411"
+  m_Text: "\u6253\u3061\u51FA\u3057"
 --- !u!222 &2030564582
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -14296,6 +14296,7 @@ MonoBehaviour:
   - {fileID: 5670231100176327310}
   ClearUI: {fileID: 0}
   clearDelay: 0.5
+  fadeInDuration: 0.5
   starRatingView: {fileID: 0}
   conditionTextsTMP:
   - {fileID: 0}
