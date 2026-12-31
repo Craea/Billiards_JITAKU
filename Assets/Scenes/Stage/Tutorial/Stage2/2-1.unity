@@ -1209,7 +1209,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u3061\u51FA\u3057\u306E\u65B9\u5411"
+  m_Text: "\u6C34\u9B54\u6CD5"
 --- !u!222 &51744219
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8477,7 +8477,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u3061\u51FA\u3057\u306E\u65B9\u5411"
+  m_Text: "\u6253\u3061\u51FA\u3057"
 --- !u!222 &574340757
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -8902,7 +8902,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 735893826}
   m_Direction: 2
   m_Value: 1
-  m_Size: 0.42238805
+  m_Size: 0.42238802
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -13876,7 +13876,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\u6253\u3061\u51FA\u3057\u306E\u65B9\u5411"
+  m_Text: "\u6253\u3061\u51FA\u3057"
 --- !u!222 &1107840004
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -26683,6 +26683,7 @@ MonoBehaviour:
   - {fileID: 5670231100176327311}
   ClearUI: {fileID: 1377682458}
   clearDelay: 0.5
+  fadeInDuration: 0.5
   starRatingView: {fileID: 371877145}
   conditionTextsTMP:
   - {fileID: 0}

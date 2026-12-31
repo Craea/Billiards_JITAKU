@@ -3689,7 +3689,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 958170934}
   m_Direction: 2
   m_Value: 1.0000025
-  m_Size: 0.42238805
+  m_Size: 0.42238802
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -3998,8 +3998,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 963870602}
   m_HandleRect: {fileID: 963870601}
   m_Direction: 2
-  m_Value: 1.0000112
-  m_Size: 0.76486486
+  m_Value: 1.0000105
+  m_Size: 0.7648648
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -10476,8 +10476,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1327663369}
   m_HandleRect: {fileID: 1327663368}
   m_Direction: 0
-  m_Value: 0
-  m_Size: 1
+  m_Value: 1
+  m_Size: 0.99999994
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
